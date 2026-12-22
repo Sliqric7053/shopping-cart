@@ -1,3 +1,11 @@
 <h2>Products</h2>
 
-<div *ngFor="let product of products"></div>
+<article *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <p>{{ product.price | currency }}</p>
+  <p *ngIf="product.description">{{ product.description }}</p>
+  <button type="button" (click)="cart.add(product)" [attr.aria-label]="'Add ' + product.name + ' to cart'">
+    Add to cart
+  </button>
+</article>
+<p role="status">{{ cart.count }} item(s) in cart.</p>

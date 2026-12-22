@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 
+import { CartService } from '../cart.service';
 import { products } from '../products';
 
 @Component({
@@ -9,6 +10,8 @@ import { products } from '../products';
 })
 export class ProductListComponent {
   products = products;
+
+  constructor(public cart: CartService) {}
 
   share() {
     window.alert('The product has been shared!');
